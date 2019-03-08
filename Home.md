@@ -1,3 +1,3 @@
 Welcome to the adparker.github.io wiki!
 
-Notes on [NixOS].
+Notes on [NixOS]
