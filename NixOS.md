@@ -21,6 +21,21 @@ environment.systemPackages = [ pkgs.thunderbird ];
 ```sh
 $ nixos-rebuild switch
 ```
+
+### [Adding a custom package](https://nixos.org/nixos/manual/index.html#sec-custom-packages)
+
+If you have a`*.nix` file, you can do this:
+#### Add a `*.nix` file to configuration.nix
+```
+environment.systemPackages = [ (import ./my-hello.nix) ];
+```
+#### Test it:
+```sh
+$ nix-build my-hello.nix
+$ ./result/bin/hello
+Hello, world!
+```
+
 ## [Ad-Hoc Package Management](https://nixos.org/nixos/manual/index.html#sec-ad-hoc-packages)
 #### Install by the attribute name, e.g.: `nixos.thunderbird`
 ```sh
