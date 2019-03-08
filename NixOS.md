@@ -6,11 +6,21 @@ https://nixos.org/nixos/manual/index.html
 * *Ad hoc* goes through `nix-env` command, allows mixing packages from different Nixpkgs versions. This is the only way non-root users can add packages.
 
 ## [Declarative Package Management](https://nixos.org/nixos/manual/index.html#sec-declarative-package-mgmt)
+#### Search for an application containing the name "thunderbird".
+```sh
+$ nix-env -qaP 'thunderbird' --description
+nixos.thunderbird  thunderbird-60.5.1  A full-featured e-mail client
+```
+
 #### Enable an application in `configuration.nix`
 ```
 environment.systemPackages = [ pkgs.thunderbird ];
 ```
 
+#### Rebuild
+```sh
+$ nixos-rebuild switch
+```
 ## [Ad-Hoc Package Management](https://nixos.org/nixos/manual/index.html#sec-ad-hoc-packages)
 #### Install by the attribute name, e.g.: `nixos.thunderbird`
 ```sh
