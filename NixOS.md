@@ -69,3 +69,14 @@ The driver is under an "unfree" license, so you have to add the following to `co
 services.xserver.videoDrivers = [ "nvidia" ];
 hardware.opengl.driSupport32Bit = true;   # Enables support for 32-bit programs such as Wine.
 ```
+
+## [Cleaning the Nix Store](https://nixos.org/nixos/manual/index.html#sec-nix-gc)
+### Periodically, you need to run the _garbage collector_ to remove old packages:
+```sh
+$ nix-collect-garbage
+```
+#### Occasionally, you wan to t remove old system configurations (you lose the ability to roll back):
+```sh
+$ nix-collect-garbage -d
+```
+
