@@ -80,3 +80,40 @@ $ nix-collect-garbage
 $ nix-collect-garbage -d
 ```
 
+## [Rolling Back Configuration Changes](https://nixos.org/nixos/manual/index.html#sec-rollback)
+####  After the system has booted, you can make the selected configuration the default for subsequent boots: 
+```sh
+$ /run/current-system/bin/switch-to-configuration boot
+```
+
+#### Switch to previous system configuration:
+```sh
+ nixos-rebuild switch --rollback
+```
+
+#### Switch to an arbitrary system configuration:
+```sh
+$ /nix/var/nix/profiles/system-N-link/bin/switch-to-configuration switch
+```
+ where N is the number of the NixOS system configuration. 
+
+#### To get a list of the available configurations, do: 
+```sh
+$ ls -l /nix/var/nix/profiles/system-*-link
+...
+lrwxrwxrwx 1 root root 78 Aug 12 13:54 /nix/var/nix/profiles/system-268-link -> /nix/store/202b...-nixos-13.07pre4932_5a676e4-4be1055
+```
+
+## [Nix Store Corruption](https://nixos.org/nixos/manual/index.html#sec-nix-store-corruption)
+####  If the corruption is in a path in the closure of the NixOS system configuration, you can fix it by doing:
+```sh
+$ nixos-rebuild switch --repair
+```
+
+####  You can also scan the entire Nix store for corrupt paths: 
+```sh
+nix-store --verify --check-contents --repair
+```
+ Any corrupt paths will be redownloaded if they’re available in a binary cache; otherwise, they cannot be repaired. 
+
+
