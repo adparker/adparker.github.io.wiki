@@ -71,7 +71,7 @@ hardware.opengl.driSupport32Bit = true;   # Enables support for 32-bit programs 
 ```
 
 ## [Cleaning the Nix Store](https://nixos.org/nixos/manual/index.html#sec-nix-gc)
-### Periodically, you need to run the _garbage collector_ to remove old packages:
+#### Periodically, you need to run the _garbage collector_ to remove old packages:
 ```sh
 $ nix-collect-garbage
 ```
