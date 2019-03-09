@@ -58,3 +58,10 @@ $ nix-env -e thunderbird
 ```sh
 $ nix-env --rollback
 ```
+
+### [Nvidia](https://nixos.org/nixos/manual/index.html#sec-x11-graphics-cards-nvidia)
+#### Enable like so and then reboot:
+```
+services.xserver.videoDrivers = [ "nvidia" ];
+hardware.opengl.driSupport32Bit = true;   # Enables support for 32-bit programs such as Wine.
+```
