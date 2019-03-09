@@ -60,6 +60,10 @@ $ nix-env --rollback
 ```
 
 ### [Nvidia](https://nixos.org/nixos/manual/index.html#sec-x11-graphics-cards-nvidia)
+The driver is under an "unfree" license, so you have to add the following to `configuration.nix` to allow it:
+```
+  { nixpkgs.config.allowUnfree = true; }
+```
 #### Enable like so and then reboot:
 ```
 services.xserver.videoDrivers = [ "nvidia" ];
