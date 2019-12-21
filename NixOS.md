@@ -116,4 +116,14 @@ nix-store --verify --check-contents --repair
 ```
  Any corrupt paths will be redownloaded if they’re available in a binary cache; otherwise, they cannot be repaired. 
 
+## Exploring NixOS Environment
+### `nixos-option` command
+With multiple modules, it may not be obvious what the final value of a configuration option is. The command nixos-option allows you to find out:
 
+```sh
+$ nixos-option services.xserver.enable
+true
+
+$ nixos-option boot.kernelModules
+[ "tun" "ipv6" "loop" ... ]
+```
