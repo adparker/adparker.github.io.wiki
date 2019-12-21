@@ -127,3 +127,16 @@ true
 $ nixos-option boot.kernelModules
 [ "tun" "ipv6" "loop" ... ]
 ```
+
+### `nix repl` command
+`nix repl` brings up a read-eval-print loop to interactively explore the NixOS environment.
+
+```sh
+$ nix repl '<nixpkgs/nixos>'
+
+nix-repl> config.networking.hostName
+"mandark"
+
+nix-repl> map (x: x.hostName) config.services.httpd.virtualHosts
+[ "example.org" "example.gov" ]
+```
